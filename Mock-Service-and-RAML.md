@@ -39,7 +39,7 @@ RESTful API Modeling Language (RAML) is a YAML-based language for describing RES
 
   * If using a tool like Atom, then the RAML file is auto-compiled.  
   * For External Tools, you can clone the repo and validate the RAML by providing the path
-     + [RAML-Local-Mock-Service : Let's you deploy the RAML as well](https://github.com/bandikishores/vertx-raml-local-mock-service) (Recommended : Description of Usage is provided below)
+     + [RAML-Local-Mock-Service : Let's you deploy the RAML as well](https://github.com/bandikishores/mock-service-raml-vertx) (Recommended : Description of Usage is provided below)
      + [RAML-Cop](https://github.com/thebinarypenguin/raml-cop)
      + [Another-Validator](https://github.com/isaacloud/raml-validator)
   
