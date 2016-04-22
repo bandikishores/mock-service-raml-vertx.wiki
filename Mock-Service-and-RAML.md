@@ -62,14 +62,35 @@ RESTful API Modeling Language (RAML) is a YAML-based language for describing RES
 
 > http://localhost:4123/[Resource-Path-Including-Base-Path]  
 
-> Ex: http://localhost:4123/bankService/v2/campaignList.json 
+> Ex: http://localhost:4123/bankService/v2/userList.json 
 
   * If the response from the example section provided appears then the service is working fine. 
     + Alternatively, you can use Postman to check the response based on get/post method types.
   
 
 
-### 4. Generating Documentation from RAML file.
+### 4. Adding External Servers.
+
+  * If a resource requested by user "/getAdminList.json" was not present in RAML but the request can be fulfilled by another existing actual service, Then Add External Service function can be used to achieve it.
+     + If an external service is configured to listen to a specific baseURI and if the resource is not found in RAML, then the Mock Service to forward this request to an already existing actual server/service.
+     + The actual server on responding to this request will send the data back to Mock Service. Which would then send this data back to the client.
+     + To use it, you need to access the *ADMIN* Port - 4124
+> http://localhost:4124/
+
+
+     + Say the resource "/getAdminList.json" was not defined in the RAML contract. In which case you would like to get this info from third party/External server. <br/>
+       Then go to Admin URL mentioned above and add the below details
+       > For URL http://mybankdomain.com:8080/bankService/getAdminList.json <br/>
+         1. BaseURI - bankService <br/>
+         2. Port - 8080 <br/>
+         3. Hostname - mybankdomain.com <br/>
+
+     + Now make the request and you'll be able to get the contents from that server as well.
+<br/><br/>
+  
+
+
+### 5. Generating Documentation from RAML file.
 
   * Make use of the [RAML2HTML](https://github.com/raml2html/raml2html) Generator, to create documentation for the RAML files.
      + Install it using
@@ -81,7 +102,7 @@ RESTful API Modeling Language (RAML) is a YAML-based language for describing RES
 > Ex: raml2html bank_controller.raml > bank_controller.html  
    
 
-### 5. Local Parser & Temporary Local Test - Doesn't provide Mock Service.
+### 6. Local Parser & Temporary Local Test - Doesn't provide Mock Service.
 
 * [APIConsole](https://github.com/mulesoft/api-console) provides a UI based mechanism to validate & test the RAML files.
 * However it doesn't support Uploading of multiple RAML files and there's no support for Mock Services.
@@ -95,7 +116,7 @@ RESTful API Modeling Language (RAML) is a YAML-based language for describing RES
 > http://localhost:9000/ 
    
 
-### 6. Things to Consider while developing New services
+### 7. Things to Consider while developing New services
 
 * Always update the version number based on the changes made.
 * Always go over existing services to make a list of components that can be re-used. Components like
@@ -109,7 +130,7 @@ RESTful API Modeling Language (RAML) is a YAML-based language for describing RES
      + Check if a Default Value can be provided.
      + If Type String
        - Always provide a Pattern which suggests what are the valid values.  <br/>
-         Ex: For campaignId -> pattern: "[a-zA-Z0-9]+{1}"
+         Ex: For userId -> pattern: "[a-zA-Z0-9]+{1}"
        - Provide Minimum length for the String (If Applicable)
      + If Type Integer
        - Provide what's the minimum value (If Applicable)
