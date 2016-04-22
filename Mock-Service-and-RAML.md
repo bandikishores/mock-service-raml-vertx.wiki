@@ -72,9 +72,9 @@ RESTful API Modeling Language (RAML) is a YAML-based language for describing RES
 ### 4. Adding External Servers.
 
   * If a resource requested by user "/getAdminList.json" was not present in RAML but the request can be fulfilled by another existing actual service, Then Add External Service function can be used to achieve it.
-     + If an external service is configured to listen to a specific baseURI and if the resource is not found in RAML, then the Mock Service to forward this request to an already existing actual server/service.
+     + If an external service is configured to listen to a specific baseURI and if the resource is not found in RAML, then the Mock Service can forward this request to an already existing actual server/service.
      + The actual server on responding to this request will send the data back to Mock Service. Which would then send this data back to the client.
-     + To use it, you need to access the *ADMIN* Port - 4124
+     + To use it, you need to access the **ADMIN Port - 4124**
 > http://localhost:4124/
 
 
@@ -85,7 +85,7 @@ RESTful API Modeling Language (RAML) is a YAML-based language for describing RES
          2. Port - 8080 <br/>
          3. Hostname - mybankdomain.com <br/>
 
-     + Now make the request and you'll be able to get the contents from that server as well.
+     + After Adding the Server with required info, make the request again and you'll be able to get the contents from that server as well.
 <br/><br/>
   
 
